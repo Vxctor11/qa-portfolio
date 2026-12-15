@@ -11,8 +11,15 @@ def es_email_valido(email):
     # 3. No puede empezar ni terminar con "@"
     if email.startswith("@") or email.endswith("@"):
          return False
-    return True
 
+    if dominio.startswith(".") or dominio.endswith("."):
+        return False
+
+    if " " in email:
+        return False
+    return True
+    
+   
 
 
 if __name__ == "__main__":
